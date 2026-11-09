@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-10",
+  "timezone": "Asia/Tokyo",
+  "baseCommit": "6f56f0d0f1849f794727039174fdc2969d0218fa",
+  "applicationSha256": "e944e2e768f596ef848eb9c8ccdc90a611f95fd681a52919163fa51c7c1353e2",
+  "before": {
+    "individualReproductions": [
+      {
+        "name": "日本語IME確定Enterで誤保存しない",
+        "pass": false
+      },
+      {
+        "name": "破損JSONを起動時に上書きしない",
+        "pass": false
+      },
+      {
+        "name": "異常な履歴1件で起動失敗しない",
+        "pass": false
+      },
+      {
+        "name": "320pxの壁紙プレビューで横はみ出しなし",
+        "pass": false
+      }
+    ],
+    "passed": 0,
+    "failed": 4
+  },
+  "after": {
+    "browser": "157.0.4341.42",
+    "html": "web\\index.html",
+    "passed": 61,
+    "failed": 0,
+    "results": [
+      {
+        "name": "http 320x568 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 360x640 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 390x844 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 412x915 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 568x320 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 768x1024 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 1366x768 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 320x568 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 360x640 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 390x844 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 412x915 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 568x320 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 768x1024 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 1366x768 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "short keyboard viewport ja: footer touch / scroll / resize",
+        "pass": true
+      },
+      {
+        "name": "short keyboard viewport en: footer touch / scroll / resize",
+        "pass": true
+      },
+      {
+        "name": "Japanese composition Enter / confirmed Enter / duplicate event",
+        "pass": true
+      },
+      {
+        "name": "due order / no due last / immediate edit resort",
+        "pass": true
+      },
+      {
+        "name": "daily 2026-11-10 completed 2026-11-10 -> 2026-11-11",
+        "pass": true
+      },
+      {
+        "name": "weekly 2026-11-10 completed 2026-11-10 -> 2026-11-17",
+        "pass": true
+      },
+      {
+        "name": "monthly 2027-01-31 completed 2027-01-31 -> 2027-02-28",
+        "pass": true
+      },
+      {
+        "name": "monthly 2028-01-31 completed 2028-01-31 -> 2028-02-29",
+        "pass": true
+      },
+      {
+        "name": "monthly 2026-12-31 completed 2026-12-31 -> 2027-01-31",
+        "pass": true
+      },
+      {
+        "name": "weekly 2026-11-01 completed 2026-11-10 -> 2026-11-17",
+        "pass": true
+      },
+      {
+        "name": "monthly 2027-01-31 completed 2027-02-10 -> 2027-03-31",
+        "pass": true
+      },
+      {
+        "name": "monthly 2025-01-31 completed 2027-02-10 -> 2027-03-31",
+        "pass": true
+      },
+      {
+        "name": "daily 2026-11-15 completed 2026-11-10 -> 2026-11-16",
+        "pass": true
+      },
+      {
+        "name": "monthly anchor survives February (no due)",
+        "pass": true
+      },
+      {
+        "name": "monthly anchor survives February (2027-01-31)",
+        "pass": true
+      },
+      {
+        "name": "editing completed repeat recalculates next date",
+        "pass": true
+      },
+      {
+        "name": "several missed cycles reopen once without synthetic history",
+        "pass": true
+      },
+      {
+        "name": "daily recurrence across US daylight saving boundary",
+        "pass": true
+      },
+      {
+        "name": "legacy completion migration / reload idempotence",
+        "pass": true
+      },
+      {
+        "name": "missing current history migrated despite older occurrence",
+        "pass": true
+      },
+      {
+        "name": "delete recurring completed task retains history; undo no duplication",
+        "pass": true
+      },
+      {
+        "name": "storage unavailable: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage quota: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage read-denied: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: broken JSON",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: null history",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: invalid root",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: duplicate ids",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: fractional quadrant",
+        "pass": true
+      },
+      {
+        "name": "invalid preferences fall back safely, retaining tasks",
+        "pass": true
+      },
+      {
+        "name": "stale second tab cannot overwrite newer saved data",
+        "pass": true
+      },
+      {
+        "name": "language / dark / font size / wallpaper setting persist",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper cream: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper white: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper lavender: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper slate: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper cream: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper white: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper lavender: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper slate: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "legacy no-due monthly anchor recovered before reopening",
+        "pass": true
+      },
+      {
+        "name": "real browser quota exhaustion preserves last saved data",
+        "pass": true
+      },
+      {
+        "name": "desktop drag and drop changes quadrant and persists",
+        "pass": true
+      },
+      {
+        "name": "100 history entries scroll and oldest completion can be undone",
+        "pass": true
+      },
+      {
+        "name": "100 tasks scroll independently and last task remains editable",
+        "pass": true
+      },
+      {
+        "name": "XSS title / memo / history remain text",
+        "pass": true
+      },
+      {
+        "name": "modal focus trap / Escape / backdrop / cancelled edit",
+        "pass": true
+      }
+    ]
+  }
+}
