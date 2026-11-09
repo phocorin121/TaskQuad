@@ -45,6 +45,7 @@ async function fixture(options = {}) {
   return { context, page, errors };
 }
 async function run(name, fn, options) {
+  if (process.env.REVIEW_FILTER && !name.includes(process.env.REVIEW_FILTER)) return;
   let f;
   try {
     f = await fixture(options);
@@ -458,6 +459,88 @@ async function atDate(page, date) {
     assert.equal(await page.locator('#settingsOverlay').isVisible(),false);
     assert.equal(await page.locator('#app').evaluate(el=>el.inert),false);
   });
+
+  for(const protocol of ['http','file']) for(const lang of ['ja','en']) await run(`completion undo ${protocol} ${lang}: touch / repeat history / reload`,async page=>{
+    await complete(page,'undo me');
+    assert.equal(await page.locator('#toastText').textContent(),lang==='ja'?'タスクを完了しました':'Task completed');
+    assert.equal(await page.locator('#undoButton').isVisible(),true);
+    const notice=await page.locator('#toast').boundingBox();
+    assert.ok(notice.x>=0&&notice.x+notice.width<=320,'Notification stays inside the mobile viewport');
+    assert.ok((await page.locator('#undoButton').boundingBox()).height>=44,'Undo has a tappable target');
+    assert.equal((await saved(page)).tasks[0].nextRepeat,'2026-12-10');
+    assert.equal((await saved(page)).completedHistory.length,2);
+    if(protocol==='http'&&lang==='ja')await page.screenshot({path:path.join(out,'completion-undo-mobile.png')});
+    await tap(page,'#undoButton');
+    assert.equal(await row(page,'undo me').count(),1);
+    assert.equal(await page.locator('#toast').isVisible(),false);
+    const data=await saved(page);
+    assert.equal(data.tasks[0].done,false);assert.equal(data.tasks[0].nextRepeat,'');
+    assert.equal(data.tasks[0].due,'2026-11-10');assert.equal(data.tasks[0].completedAt,null);
+    assert.deepEqual(data.completedHistory.map(h=>h.id),['earlier-history']);
+    await page.reload();
+    assert.equal(await row(page,'undo me').count(),1);
+    assert.equal((await saved(page)).completedHistory.length,1);
+    await noOverflow(page);
+  },{protocol,size:[320,568],seed:{lang,tasks:[task('undo me',{repeatEnabled:true,repeatFrequency:'monthly',due:'2026-11-10',repeatAnchorDay:10})],completedHistory:[{id:'earlier-history',taskId:'undo me',title:'undo me',quad:0,at:1}]}});
+
+  await run('completion undo targets the most recent completion only',async page=>{
+    await complete(page,'first');await complete(page,'second');
+    assert.equal(await page.locator('#undoButton').isVisible(),true);
+    await tap(page,'#undoButton');
+    const data=await saved(page);
+    assert.equal(data.tasks.find(t=>t.id==='first').done,true);
+    assert.equal(data.tasks.find(t=>t.id==='second').done,false);
+    assert.deepEqual(data.completedHistory.map(h=>h.taskId),['first']);
+  },{seed:{tasks:[task('first'),task('second')]}});
+
+  await run('completion undo and deletion: last deletion restores its task',async page=>{
+    await complete(page,'first');
+    await row(page,'second').locator('.task-main').click();await tap(page,'#deleteTask');
+    await tap(page,'#undoButton');
+    const data=await saved(page);
+    assert.equal(data.tasks.length,2);
+    assert.equal(data.tasks.find(t=>t.id==='first').done,true);
+    assert.equal(data.tasks.find(t=>t.id==='second').done,false);
+    assert.deepEqual(data.completedHistory.map(h=>h.taskId),['first']);
+  },{seed:{tasks:[task('first'),task('second')]}});
+
+  await run('completion undo after deletion does not restore the deleted task',async page=>{
+    await row(page,'first').locator('.task-main').click();await tap(page,'#deleteTask');
+    await complete(page,'second');
+    assert.equal(await page.locator('#undoButton').isVisible(),true);
+    await tap(page,'#undoButton');
+    const data=await saved(page);
+    assert.deepEqual(data.tasks.map(t=>t.id),['second']);
+    assert.equal(data.tasks[0].done,false);assert.equal(data.completedHistory.length,0);
+  },{seed:{tasks:[task('first'),task('second')]}});
+
+  await run('completion undo works from the recurring list',async page=>{
+    await records(page,'recurring');
+    await page.locator('[data-archive-check]').click();
+    assert.equal(await page.locator('#undoButton').isVisible(),true);
+    await tap(page,'#undoButton');
+    assert.equal(await page.locator('[data-archive-check]').isChecked(),false);
+    assert.equal((await saved(page)).completedHistory.length,0);
+  },{seed:{tasks:[task('repeat',{repeatEnabled:true})]}});
+
+  await run('completion undo notification expires without changing completion',async page=>{
+    await complete(page,'first');assert.equal(await page.locator('#toast').isVisible(),true);
+    await page.clock.runFor(6600);
+    assert.equal(await page.locator('#toast').isVisible(),false);
+    assert.equal((await saved(page)).tasks[0].done,true);
+    assert.equal((await saved(page)).completedHistory.length,1);
+  },{seed:{tasks:[task('first')]}});
+
+  await run('completion undo preserves quota warning while restoring temporary task',async page=>{
+    await complete(page,'first');
+    assert.match(await page.locator('#toastText').textContent(),/容量/);
+    assert.equal(await page.locator('#undoButton').isVisible(),true);
+    await tap(page,'#undoButton');
+    assert.equal(await row(page,'first').count(),1);
+    assert.equal(await page.locator('#toast').isVisible(),true);
+    assert.match(await page.locator('#toastText').textContent(),/容量/);
+    const data=await saved(page);assert.equal(data.tasks[0].done,false);assert.equal(data.completedHistory.length,0);
+  },{mode:'quota',seed:{tasks:[task('first')],completedHistory:[]}});
 
   const summary={ browser:browser.version(), html:path.relative(root,htmlPath), passed:results.filter(r=>r.pass).length, failed:results.filter(r=>!r.pass).length, results };
   await fs.writeFile(path.join(out,process.env.REVIEW_REPORT||'latest.json'),JSON.stringify(summary,null,2));

@@ -2,7 +2,7 @@
   "date": "2026-11-10",
   "timezone": "Asia/Tokyo",
   "baseCommit": "6f56f0d0f1849f794727039174fdc2969d0218fa",
-  "applicationSha256": "e944e2e768f596ef848eb9c8ccdc90a611f95fd681a52919163fa51c7c1353e2",
+  "applicationSha256": "7ab9a03d3b72b52b423dbf29f96e2ddac2ddcdfa71ab1154c8f9989acc15268d",
   "before": {
     "individualReproductions": [
       {
@@ -28,7 +28,7 @@
   "after": {
     "browser": "157.0.4341.42",
     "html": "web\\index.html",
-    "passed": 61,
+    "passed": 71,
     "failed": 0,
     "results": [
       {
@@ -274,7 +274,96 @@
       {
         "name": "modal focus trap / Escape / backdrop / cancelled edit",
         "pass": true
+      },
+      {
+        "name": "completion undo http ja: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo http en: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo file ja: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo file en: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo targets the most recent completion only",
+        "pass": true
+      },
+      {
+        "name": "completion undo and deletion: last deletion restores its task",
+        "pass": true
+      },
+      {
+        "name": "completion undo after deletion does not restore the deleted task",
+        "pass": true
+      },
+      {
+        "name": "completion undo works from the recurring list",
+        "pass": true
+      },
+      {
+        "name": "completion undo notification expires without changing completion",
+        "pass": true
+      },
+      {
+        "name": "completion undo preserves quota warning while restoring temporary task",
+        "pass": true
       }
     ]
+  },
+  "completionUndo": {
+    "baseCommit": "8293b468b0038a806d741e9899cd1e9f500e5249",
+    "before": {
+      "passed": 1,
+      "failed": 9,
+      "results": [
+        {
+          "name": "completion undo http ja: touch / repeat history / reload",
+          "pass": false
+        },
+        {
+          "name": "completion undo http en: touch / repeat history / reload",
+          "pass": false
+        },
+        {
+          "name": "completion undo file ja: touch / repeat history / reload",
+          "pass": false
+        },
+        {
+          "name": "completion undo file en: touch / repeat history / reload",
+          "pass": false
+        },
+        {
+          "name": "completion undo targets the most recent completion only",
+          "pass": false
+        },
+        {
+          "name": "completion undo and deletion: last deletion restores its task",
+          "pass": true
+        },
+        {
+          "name": "completion undo after deletion does not restore the deleted task",
+          "pass": false
+        },
+        {
+          "name": "completion undo works from the recurring list",
+          "pass": false
+        },
+        {
+          "name": "completion undo notification expires without changing completion",
+          "pass": false
+        },
+        {
+          "name": "completion undo preserves quota warning while restoring temporary task",
+          "pass": false
+        }
+      ]
+    }
   }
 }
