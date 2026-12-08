@@ -1,0 +1,6 @@
+{
+  "name": "taskquad-web-review",
+  "private": true,
+  "scripts": { "test": "node tests/review.cjs" },
+  "devDependencies": { "playwright": "1.62.1" }
+}
