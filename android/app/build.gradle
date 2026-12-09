@@ -1,5 +1,7 @@
 plugins { id 'com.android.application' }
 
+dependencies { testImplementation 'junit:junit:4.13.2' }
+
 android {
     namespace 'jp.phocorin.taskquad'
     compileSdk 35
@@ -20,7 +22,7 @@ android {
 }
 
 def syncWebAssets = tasks.register('syncWebAssets', Sync) {
-    from(rootProject.file('../web/index.html')) { rename { 'index.html' } }
+    from(rootProject.file('../web')) { include 'index.html', 'assets/**' }
     into(layout.buildDirectory.dir('generated/webAssets'))
 }
 tasks.named('preBuild').configure { dependsOn(syncWebAssets) }

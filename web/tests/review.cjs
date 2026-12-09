@@ -104,7 +104,16 @@ async function atDate(page, date) {
 (async () => {
   await fs.mkdir(out, { recursive: true });
   browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {}) });
-  server = http.createServer(async (_req, res) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(await fs.readFile(htmlPath)); });
+  server = http.createServer(async (req, res) => {
+    try {
+      const requestPath=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+      const base=path.dirname(htmlPath);
+      const target=requestPath==='/'?htmlPath:path.resolve(base,'.'+requestPath);
+      if(target!==htmlPath&&!target.startsWith(base+path.sep)){res.writeHead(403);res.end();return;}
+      const mime={'.css':'text/css','.js':'application/javascript','.woff2':'font/woff2'}[path.extname(target)]||'text/html; charset=utf-8';
+      res.setHeader('Content-Type',mime);res.end(await fs.readFile(target));
+    }catch(error){res.writeHead(404);res.end();}
+  });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   baseURL = `http://127.0.0.1:${server.address().port}`;
 
