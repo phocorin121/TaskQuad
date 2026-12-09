@@ -1,0 +1,663 @@
+{
+  "date": "2026-12-10",
+  "applicationSha256": "2f6dc6b039b33394fc08af84b6e20c9a083aeced8e8eae058409e45081117f1e",
+  "regression": {
+    "browser": "158.0.4370.61",
+    "html": "web\\index.html",
+    "passed": 71,
+    "failed": 0,
+    "results": [
+      {
+        "name": "http 320x568 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 360x640 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 390x844 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 412x915 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 568x320 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 768x1024 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "http 1366x768 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 320x568 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 360x640 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 390x844 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 412x915 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 568x320 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 768x1024 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "file 1366x768 CRUD / move / complete / undo / reload",
+        "pass": true
+      },
+      {
+        "name": "short keyboard viewport ja: footer touch / scroll / resize",
+        "pass": true
+      },
+      {
+        "name": "short keyboard viewport en: footer touch / scroll / resize",
+        "pass": true
+      },
+      {
+        "name": "Japanese composition Enter / confirmed Enter / duplicate event",
+        "pass": true
+      },
+      {
+        "name": "due order / no due last / immediate edit resort",
+        "pass": true
+      },
+      {
+        "name": "daily 2026-11-10 completed 2026-11-10 -> 2026-11-11",
+        "pass": true
+      },
+      {
+        "name": "weekly 2026-11-10 completed 2026-11-10 -> 2026-11-17",
+        "pass": true
+      },
+      {
+        "name": "monthly 2027-01-31 completed 2027-01-31 -> 2027-02-28",
+        "pass": true
+      },
+      {
+        "name": "monthly 2028-01-31 completed 2028-01-31 -> 2028-02-29",
+        "pass": true
+      },
+      {
+        "name": "monthly 2026-12-31 completed 2026-12-31 -> 2027-01-31",
+        "pass": true
+      },
+      {
+        "name": "weekly 2026-11-01 completed 2026-11-10 -> 2026-11-17",
+        "pass": true
+      },
+      {
+        "name": "monthly 2027-01-31 completed 2027-02-10 -> 2027-03-31",
+        "pass": true
+      },
+      {
+        "name": "monthly 2025-01-31 completed 2027-02-10 -> 2027-03-31",
+        "pass": true
+      },
+      {
+        "name": "daily 2026-11-15 completed 2026-11-10 -> 2026-11-16",
+        "pass": true
+      },
+      {
+        "name": "monthly anchor survives February (no due)",
+        "pass": true
+      },
+      {
+        "name": "monthly anchor survives February (2027-01-31)",
+        "pass": true
+      },
+      {
+        "name": "editing completed repeat recalculates next date",
+        "pass": true
+      },
+      {
+        "name": "several missed cycles reopen once without synthetic history",
+        "pass": true
+      },
+      {
+        "name": "daily recurrence across US daylight saving boundary",
+        "pass": true
+      },
+      {
+        "name": "legacy completion migration / reload idempotence",
+        "pass": true
+      },
+      {
+        "name": "missing current history migrated despite older occurrence",
+        "pass": true
+      },
+      {
+        "name": "delete recurring completed task retains history; undo no duplication",
+        "pass": true
+      },
+      {
+        "name": "storage unavailable: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage quota: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage read-denied: add/edit/delete/undo/settings warnings",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: broken JSON",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: null history",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: invalid root",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: duplicate ids",
+        "pass": true
+      },
+      {
+        "name": "storage recovery preserves original: fractional quadrant",
+        "pass": true
+      },
+      {
+        "name": "invalid preferences fall back safely, retaining tasks",
+        "pass": true
+      },
+      {
+        "name": "stale second tab cannot overwrite newer saved data",
+        "pass": true
+      },
+      {
+        "name": "language / dark / font size / wallpaper setting persist",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper cream: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper white: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper lavender: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "http wallpaper slate: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper cream: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper white: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper lavender: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "file wallpaper slate: live color / preview / PNG / privacy",
+        "pass": true
+      },
+      {
+        "name": "legacy no-due monthly anchor recovered before reopening",
+        "pass": true
+      },
+      {
+        "name": "real browser quota exhaustion preserves last saved data",
+        "pass": true
+      },
+      {
+        "name": "desktop drag and drop changes quadrant and persists",
+        "pass": true
+      },
+      {
+        "name": "100 history entries scroll and oldest completion can be undone",
+        "pass": true
+      },
+      {
+        "name": "100 tasks scroll independently and last task remains editable",
+        "pass": true
+      },
+      {
+        "name": "XSS title / memo / history remain text",
+        "pass": true
+      },
+      {
+        "name": "modal focus trap / Escape / backdrop / cancelled edit",
+        "pass": true
+      },
+      {
+        "name": "completion undo http ja: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo http en: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo file ja: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo file en: touch / repeat history / reload",
+        "pass": true
+      },
+      {
+        "name": "completion undo targets the most recent completion only",
+        "pass": true
+      },
+      {
+        "name": "completion undo and deletion: last deletion restores its task",
+        "pass": true
+      },
+      {
+        "name": "completion undo after deletion does not restore the deleted task",
+        "pass": true
+      },
+      {
+        "name": "completion undo works from the recurring list",
+        "pass": true
+      },
+      {
+        "name": "completion undo notification expires without changing completion",
+        "pass": true
+      },
+      {
+        "name": "completion undo preserves quota warning while restoring temporary task",
+        "pass": true
+      }
+    ]
+  },
+  "design": {
+    "passed": 86,
+    "failed": 0,
+    "results": [
+      {
+        "name": "http first launch is empty and remains empty after reload",
+        "pass": true
+      },
+      {
+        "name": "file first launch is empty and remains empty after reload",
+        "pass": true
+      },
+      {
+        "name": "seven selectable styles and five actual bundled typefaces",
+        "pass": true
+      },
+      {
+        "name": "fantasy / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "fantasy / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "fantasy / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "fantasy / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "fantasy / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "comic / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "comic / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "comic / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "comic / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "comic / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "craft / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "craft / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "craft / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "craft / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "craft / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pastel / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pastel / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pastel / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pastel / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pastel / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "poster / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "poster / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "poster / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "poster / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "poster / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pixel / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pixel / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pixel / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pixel / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "pixel / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "future / sans selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "future / serif selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "future / rounded selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "future / handwriting selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "future / pixel selection and task preservation",
+        "pass": true
+      },
+      {
+        "name": "style and font restore after a real reload",
+        "pass": true
+      },
+      {
+        "name": "style changes do not break complete and immediate undo",
+        "pass": true
+      },
+      {
+        "name": "no QR or share action until a public URL is set",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: http://taskquad.app",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://localhost",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://127.0.0.1",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://192.168.1.4",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://demo.local",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://example.com",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: javascript:alert(1)",
+        "pass": true
+      },
+      {
+        "name": "reject non-public URL: https://user:secret@taskquad.app",
+        "pass": true
+      },
+      {
+        "name": "QR decodes to the exact configured app URL only",
+        "pass": true
+      },
+      {
+        "name": "QR PNG downloads with its quiet zone and correct data",
+        "pass": true
+      },
+      {
+        "name": "copy uses only the published URL",
+        "pass": true
+      },
+      {
+        "name": "web sharing sends the app URL without task data",
+        "pass": true
+      },
+      {
+        "name": "native share and image-save adapters receive the URL and PNG",
+        "pass": true
+      },
+      {
+        "name": "public URL persists and QR is regenerated after reload",
+        "pass": true
+      },
+      {
+        "name": "removing a URL hides QR and disables sharing",
+        "pass": true
+      },
+      {
+        "name": "no unhandled JavaScript errors in the new controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja fantasy responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja comic responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja craft responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja pastel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja poster responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja pixel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px ja future responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en fantasy responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en comic responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en craft responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en pastel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en poster responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en pixel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "320px en future responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja fantasy responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja comic responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja craft responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja pastel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja poster responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja pixel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px ja future responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en fantasy responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en comic responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en craft responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en pastel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en poster responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en pixel responsive controls",
+        "pass": true
+      },
+      {
+        "name": "768px en future responsive controls",
+        "pass": true
+      },
+      {
+        "name": "old saved user tasks survive the new preference defaults",
+        "pass": true
+      }
+    ]
+  },
+  "android": {
+    "assembleDebug": "passed",
+    "unitTestsPassed": 12,
+    "unitTestsFailed": 0,
+    "lintErrors": 0,
+    "lintWarnings": 4,
+    "lintWarningIds": [
+      "OldTargetApi",
+      "SetJavaScriptEnabled",
+      "DataExtractionRules",
+      "MissingApplicationIcon"
+    ],
+    "apkSignatureVerified": true,
+    "apkAssetsMatchSource": true,
+    "apkSha256": "086a57ab61cb4c9c2d065ee68d83cc88781db51090cbbfb564d0181008e4e873",
+    "deviceRuntime": "not tested: no connected device or running emulator"
+  }
+}

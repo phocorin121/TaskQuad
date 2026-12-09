@@ -104,10 +104,13 @@ body.dark{--page:#151a26;--ink:#f5f6fb;--muted:#a9b2c5;--surface:#222a38;--line:
 .iconbtn{width:44px;height:44px}.close{width:40px;height:40px;flex-shrink:0}.add,.archive-edit{min-height:44px}
 @media(max-width:620px){.input,.field textarea,.field select{font-size:16px}}
 </style>
+<link rel="icon" href="data:,"/>
+<link rel="stylesheet" href="assets/fonts/fonts.css"/>
+<link rel="stylesheet" href="assets/design.css"/>
 </head>
 <body>
 <div id="app">
-  <header class="top"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h1 class="name">TaskQuad</h1><div class="sub" data-i18n="tagline"></div></div></div><div class="header-actions"><button class="iconbtn" id="previewBtn" data-title="preview" aria-label="Lock screen preview">▣</button><button class="iconbtn" id="settingsBtn" data-title="settings" aria-label="Settings">⚙</button></div></header>
+  <header class="top"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h1 class="name">TaskQuad</h1><div class="sub" data-i18n="tagline"></div></div></div><div class="header-actions"><button class="iconbtn" id="appearanceBtn" type="button" aria-label="Look &amp; type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a2.2 2.2 0 0 0 1.3-4c-.9-.7-.3-2 1-2H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="14.5" cy="7.5" r=".8"/><circle cx="17" cy="11" r=".8"/></svg></button><button class="iconbtn" id="shareAppBtn" type="button" aria-label="Share the app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="iconbtn" id="previewBtn" data-title="preview" aria-label="Lock screen preview">▣</button><button class="iconbtn" id="settingsBtn" data-title="settings" aria-label="Settings">⚙</button></div></header>
   <!-- ホーム画面は4象限のみ。進捗・履歴は設定内で確認します。 -->
   <main class="matrix" id="matrix" aria-label="Task quadrants"></main>
 </div>
@@ -123,10 +126,14 @@ body.dark{--page:#151a26;--ink:#f5f6fb;--muted:#a9b2c5;--surface:#222a38;--line:
 <h3 data-i18n="taskOverview"></h3>
 <div class="overview-progress"><div class="summary-top"><span class="summary-label" data-i18n="progress"></span><span id="progressLabel" class="summary-count"></span></div><div class="progress"><div id="progressBar" class="progress-inner"></div></div></div>
 <div class="settings-links"><button class="settings-link" type="button" id="settingsRecurring"><span class="link-icon">↻</span><span data-i18n="viewRecurring"></span><span class="settings-qty" id="recurringCount"></span><span aria-hidden="true">›</span></button><button class="settings-link" type="button" id="settingsCompleted"><span class="link-icon">✓</span><span data-i18n="viewCompleted"></span><span class="settings-qty" id="completedCount"></span><span aria-hidden="true">›</span></button></div>
-</section><section class="settings-section"><h3 data-i18n="appearance"></h3><div class="twocol"><div class="field"><span data-i18n="language"></span><div class="segmented" id="languageBtns"><button data-lang="ja" type="button">日本語</button><button data-lang="en" type="button">English</button></div></div><div class="field"><span data-i18n="theme"></span><div class="segmented" id="themeBtns"><button data-theme="light" type="button" data-i18n="light"></button><button data-theme="dark" type="button" data-i18n="dark"></button></div></div></div><div class="field"><span data-i18n="fontSize"></span><div class="segmented" id="fontBtns"><button type="button" data-size="small" data-i18n="small"></button><button type="button" data-size="medium" data-i18n="medium"></button><button type="button" data-size="large" data-i18n="large"></button></div></div></section><section class="settings-section"><h3 data-i18n="wallpaperSettings"></h3><div class="switchrow"><div><div class="field-label" data-i18n="wallpaperEnabled"></div><p class="hint" data-i18n="wallpaperHint"></p></div><input type="checkbox" class="switch" id="wallpaperEnabled" aria-label="Wallpaper setting" /></div><div class="field" style="margin-top:16px"><span data-i18n="wallpaperColor"></span><div class="colors" id="colors"><button class="colorchoice" type="button" data-bg="cream" style="background:#faf8f2" aria-label="Cream"></button><button class="colorchoice" type="button" data-bg="white" style="background:#fff" aria-label="White"></button><button class="colorchoice" type="button" data-bg="lavender" style="background:#e9e7fc" aria-label="Lavender"></button><button class="colorchoice" type="button" data-bg="slate" style="background:#273448" aria-label="Dark slate"></button></div></div><div class="wallpaper-selection" aria-label="Wallpaper color preview"><div class="wallpaper-selection-header"><span class="field-label" data-i18n="wallpaperLivePreview"></span><strong id="wallpaperCurrent"></strong></div><div class="mini-wallpaper" id="miniWallpaper"><div class="mini-clock">09:41</div><div class="mini-wallpaper-grid"><span class="mini-tile"></span><span class="mini-tile"></span><span class="mini-tile"></span><span class="mini-tile"></span></div></div><p class="hint" data-i18n="wallpaperAutoLimit"></p></div><p class="hint" data-i18n="privacyHint"></p><div class="buttons"><button class="btn" id="settingsDownload" type="button" data-i18n="download"></button><button class="btn primary" id="settingsPreview" type="button" data-i18n="openPreview"></button></div></section><section class="settings-section"><h3 data-i18n="about"></h3><p class="hint" data-i18n="aboutHint"></p><p class="hint" role="status" id="storageStatus"></p><div class="buttons" style="justify-content:flex-start"><button class="btn" id="resetSamples" type="button" data-i18n="reset"></button></div></section></div></div>
+</section><section class="settings-section"><h3 data-i18n="appearance"></h3><button class="settings-link settings-design-link" id="settingsDesign" type="button"><span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a2.2 2.2 0 0 0 1.3-4c-.9-.7-.3-2 1-2H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="14.5" cy="7.5" r=".8"/><circle cx="17" cy="11" r=".8"/></svg></span><span><span data-i18n="design"></span><small id="currentDesignLabel"></small></span><span aria-hidden="true">›</span></button><div class="twocol"><div class="field"><span data-i18n="language"></span><div class="segmented" id="languageBtns"><button data-lang="ja" type="button">日本語</button><button data-lang="en" type="button">English</button></div></div><div class="field"><span data-i18n="theme"></span><div class="segmented" id="themeBtns"><button data-theme="light" type="button" data-i18n="light"></button><button data-theme="dark" type="button" data-i18n="dark"></button></div></div></div><div class="field"><span data-i18n="fontSize"></span><div class="segmented" id="fontBtns"><button type="button" data-size="small" data-i18n="small"></button><button type="button" data-size="medium" data-i18n="medium"></button><button type="button" data-size="large" data-i18n="large"></button></div></div></section><section class="settings-section"><h3 data-i18n="wallpaperSettings"></h3><div class="switchrow"><div><div class="field-label" data-i18n="wallpaperEnabled"></div><p class="hint" data-i18n="wallpaperHint"></p></div><input type="checkbox" class="switch" id="wallpaperEnabled" aria-label="Wallpaper setting" /></div><div class="field" style="margin-top:16px"><span data-i18n="wallpaperColor"></span><div class="colors" id="colors"><button class="colorchoice" type="button" data-bg="cream" style="background:#faf8f2" aria-label="Cream"></button><button class="colorchoice" type="button" data-bg="white" style="background:#fff" aria-label="White"></button><button class="colorchoice" type="button" data-bg="lavender" style="background:#e9e7fc" aria-label="Lavender"></button><button class="colorchoice" type="button" data-bg="slate" style="background:#273448" aria-label="Dark slate"></button></div></div><div class="wallpaper-selection" aria-label="Wallpaper color preview"><div class="wallpaper-selection-header"><span class="field-label" data-i18n="wallpaperLivePreview"></span><strong id="wallpaperCurrent"></strong></div><div class="mini-wallpaper" id="miniWallpaper"><div class="mini-clock">09:41</div><div class="mini-wallpaper-grid"><span class="mini-tile"></span><span class="mini-tile"></span><span class="mini-tile"></span><span class="mini-tile"></span></div></div><p class="hint" data-i18n="wallpaperAutoLimit"></p></div><p class="hint" data-i18n="privacyHint"></p><div class="buttons"><button class="btn" id="settingsDownload" type="button" data-i18n="download"></button><button class="btn primary" id="settingsPreview" type="button" data-i18n="openPreview"></button></div></section><section class="settings-section"><button class="settings-link settings-design-link" id="settingsShare" type="button"><span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span data-i18n="shareApp"></span><span aria-hidden="true">›</span></button><h3 data-i18n="about"></h3><p class="hint" data-i18n="aboutHint"></p><p class="hint" role="status" id="storageStatus"></p><div class="buttons" style="justify-content:flex-start"><button class="btn" id="resetSamples" type="button" data-i18n="reset"></button></div></section></div></div>
 <div class="overlay hidden" id="recordsOverlay" role="presentation"><div class="dialog wide records-dialog" role="dialog" aria-modal="true" aria-labelledby="recordsTitle"><div class="dialog-header"><button type="button" class="btn back-btn" id="backToSettings" aria-label="Back">‹</button><h2 id="recordsTitle"></h2><button type="button" class="close" id="closeRecords" aria-label="Close">×</button></div><section id="listView" class="list-view" aria-live="polite"></section></div></div>
 <div class="overlay hidden" id="previewOverlay" role="presentation"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><div class="dialog-header"><h2 data-i18n="previewTitle" id="previewTitle"></h2><button class="close" id="closePreview" aria-label="Close">×</button></div><div class="phone"><div class="phone-wallpaper" id="wallpaperImage"></div><div class="phone-clock"><div class="date" id="lockDate"></div><div class="time" id="lockTime">09:41</div></div></div><p class="preview-note" data-i18n="previewHint"></p><div class="preview-controls"><button class="btn" id="previewClose" data-i18n="close"></button><button class="btn primary" id="downloadWallpaper" data-i18n="download"></button></div></div></div>
+<div class="overlay hidden" id="appearanceOverlay" role="presentation"><div class="dialog appearance-dialog" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle"><div class="dialog-header"><div><p class="design-eyebrow" data-i18n="designEyebrow"></p><h2 id="appearanceTitle" data-i18n="designTitle"></h2></div><button class="close" type="button" id="closeAppearance" aria-label="Close">×</button></div><div class="appearance-body"><p class="design-intro" data-i18n="designIntro"></p><div class="design-heading"><h3 data-i18n="skinHeading"></h3><small data-i18n="skinSub"></small></div><div id="skinChoices" class="skin-grid"></div><div class="design-heading"><h3 data-i18n="typeHeading"></h3><small data-i18n="typeSub"></small></div><div class="type-grid" id="typefaceChoices"></div><p class="design-footer" data-i18n="designSaved"></p></div></div></div>
+<div class="overlay hidden" id="shareOverlay" role="presentation"><div class="dialog share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareAppTitle"><div class="dialog-header"><h2 id="shareAppTitle" data-i18n="shareTitle"></h2><button class="close" type="button" id="closeShare" aria-label="Close">×</button></div><p class="share-intro" data-i18n="shareIntro"></p><form id="publicUrlForm" novalidate><label class="field"><span data-i18n="publicUrl"></span><div class="share-url-row"><input class="input" id="publicAppUrl" type="url" maxlength="512" placeholder="https://…" inputmode="url" autocomplete="url" spellcheck="false"/><button class="btn primary" type="submit" data-i18n="setUrl"></button></div><span class="share-error hidden" id="shareUrlError" role="alert"></span></label></form><div class="qr-panel"><div class="qr-placeholder" id="qrPlaceholder"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 5h14v14H5zM29 5h14v14H29zM5 29h14v14H5zM30 30h6v6h-6zM36 25h7v8M25 36v7h8M39 39h4v4h-4z"/></svg><span id="qrPlaceholderText" data-i18n="qrEmpty"></span></div><canvas id="appQrCanvas" class="hidden" role="img" aria-label="TaskQuad QR code"></canvas></div><p class="shared-url" id="sharedAppUrl"></p><div class="share-actions"><button class="btn" type="button" id="saveAppQr" data-i18n="qrSave" disabled></button><button class="btn" type="button" id="copyAppUrl" data-i18n="copyUrl" disabled></button><button class="btn primary" type="button" id="shareAppUrl" data-i18n="shareUrl" disabled></button></div><p class="share-private-note" data-i18n="sharePrivacyNote"></p></div></div>
+
 <div class="toast hidden" id="toast" role="status"><span id="toastText"></span><button id="undoButton" class="hidden"></button></div>
+<script src="assets/vendor/qrcode.js"></script>
 <script>
 (()=>{'use strict';
 const STORAGE='quad-task-prototype-v1';
@@ -135,12 +142,119 @@ const text={
  ja:{completedToast:'タスクを完了しました',tagline:'今日やることを、ひと目で。',progress:'タスクの進み具合',completed:'完了',foot:'4つに分けて、迷わず進める。',openPreview:'ロック画面を見る',settings:'設定',preview:'プレビュー',qnames:['今すぐやる','計画してやる','早めに対応','あとでやる'],qsubs:['重要 × 緊急','重要 × 緊急ではない','緊急 × 重要ではない','緊急でも重要でもない'],add:'タスクを追加',empty:'タスクはありません',newTask:'タスクを追加',editTask:'タスクを編集',taskName:'タスク名',taskMemo:'メモ（任意）',dueDate:'期限（任意）',category:'分類',repeatEnabled:'繰り返し表示',repeatHint:'完了すると次の周期に再表示',repeatFrequency:'繰り返す間隔',daily:'毎日',weekly:'毎週',monthly:'毎月',nextRepeat:'次回',repeatMark:'繰り返し',privacy:'このタスクはロック画面に表示しない',reorder:'並び替え',delete:'削除',cancel:'キャンセル',save:'保存',appearance:'表示設定',language:'言語',theme:'テーマ',light:'ライト',dark:'ダーク',fontSize:'文字サイズ',small:'小',medium:'中',large:'大',wallpaperSettings:'ロック画面の壁紙',wallpaperEnabled:'ロック画面に表示する',wallpaperHint:'Android版で適用する機能です。Web版ではプレビューと画像保存ができます。',wallpaperColor:'壁紙の背景色',wallpaperLivePreview:'壁紙の色を確認',wallpaperAutoLimit:'表示できる件数は文字サイズと壁紙の空き領域に応じて自動調整します。',colorNames:{cream:'クリーム',white:'ホワイト',lavender:'ラベンダー',slate:'ダーク'},addAction:'追加する',taskNameExample:'例：電気代を支払う',sortDueHint:'期限が近いタスクから自動で表示します。',advanced:'メモ・ロック画面の表示設定（任意）',viewAll:'4分割',viewRecurring:'繰り返し',viewCompleted:'完了履歴',recurringDesc:'繰り返し設定があるタスクを一覧表示します。',completedDesc:'完了したタスクの記録です。繰り返しタスクの過去の完了も残ります。',noRecurring:'繰り返しタスクはまだありません',noCompleted:'完了したタスクはまだありません',doneAt:'完了日',restore:'未完了に戻す',noDue:'期限なし',privacyHint:'非公開タスク・完了済みタスクは壁紙に表示しません。繰り返しタスクは次の周期にアプリを開くと再表示されます。',download:'画像を保存',about:'この試作品について',aboutHint:'データはこのブラウザ内に保存されます。Androidの壁紙設定、QRコード、共有、Room保存はAndroid版で実装予定です。',reset:'サンプルタスクを復元',previewTitle:'ロック画面プレビュー',previewHint:'時計は見本です。実際の壁紙画像には時計を描画しません。Web版では実際のロック画面を変更できません。',close:'閉じる',undo:'元に戻す',deleted:'タスクを削除しました',saved:'保存しました',moved:'タスクを移動しました',resetConfirm:'現在のタスクを消して、サンプルに戻しますか？',error:'保存できませんでした。ブラウザのストレージ設定を確認してください。',needTitle:'タスク名を入力してください',due:'期限',private:'非表示',edit:'編集',up:'上へ',down:'下へ',none:'なし',wallpaperPrivacy:'ロック画面には他の人にも見える情報が表示されます。',downloadError:'画像の作成に失敗しました。',taskOverview:'タスクの確認',storageOkay:'保存状態：このブラウザに自動保存されます。',storageBad:'保存状態：この閲覧環境では永続保存できません。ZIPを解凍し、Chromeで index.html を開いてください。',storageTemporary:'変更は一時表示です。ブラウザに保存できないため、再読み込みすると失われます。',storageReadError:'保存データを読み込めません。元のデータを保護するため上書きを停止しています。',storageConflict:'別の画面で保存データが変更されました。この画面の変更は未保存です。再読み込みして確認してください。',storageFull:'保存容量が不足しています。この変更は未保存です。再読み込みすると失われます。',needDate:'有効な期限を入力してください'},
  en:{completedToast:'Task completed',tagline:'See what matters today.',progress:'Task progress',completed:'done',foot:'Four priorities. A clearer day.',openPreview:'Lock screen preview',settings:'Settings',preview:'Preview',qnames:['Do First','Schedule','Quick Tasks','Do Later'],qsubs:['Important + urgent','Important, not urgent','Urgent, not important','Neither urgent nor important'],add:'Add task',empty:'No tasks yet',newTask:'Add a task',editTask:'Edit task',taskName:'Task name',taskMemo:'Note (optional)',dueDate:'Due date (optional)',category:'Quadrant',repeatEnabled:'Repeat this task',repeatHint:'Reappears after completion on the next cycle',repeatFrequency:'Repeat every',daily:'Day',weekly:'Week',monthly:'Month',nextRepeat:'Next',repeatMark:'Repeats',privacy:'Hide this task from the lock screen',reorder:'Reorder',delete:'Delete',cancel:'Cancel',save:'Save',appearance:'Appearance',language:'Language',theme:'Theme',light:'Light',dark:'Dark',fontSize:'Text size',small:'Small',medium:'Medium',large:'Large',wallpaperSettings:'Lock screen wallpaper',wallpaperEnabled:'Show on lock screen',wallpaperHint:'Available in the Android app. The Web demo can preview and save a wallpaper image.',wallpaperColor:'Wallpaper background',wallpaperLivePreview:'Live wallpaper colors',wallpaperAutoLimit:'Tasks shown on the wallpaper are fitted automatically to the available space.',colorNames:{cream:'Cream',white:'White',lavender:'Lavender',slate:'Dark slate'},addAction:'Add task',taskNameExample:'e.g. Pay the electricity bill',sortDueHint:'Tasks are automatically sorted by nearest due date.',advanced:'Notes & lock-screen visibility (optional)',viewAll:'4 Quadrants',viewRecurring:'Repeating',viewCompleted:'Completed',recurringDesc:'Tasks set to repeat, in due-date order.',completedDesc:'Completed task history, including past repeats.',noRecurring:'No repeating tasks yet',noCompleted:'No completed tasks yet',doneAt:'Completed',restore:'Mark incomplete',noDue:'No due date',privacyHint:'Private or completed tasks do not appear on the wallpaper. Recurring tasks reappear when the app is opened on their next cycle.',download:'Save image',about:'About this prototype',aboutHint:'Data stays in this browser. Applying Android wallpaper, QR/share and Room storage will be implemented in the Android app.',reset:'Restore sample tasks',previewTitle:'Lock screen preview',previewHint:'The clock is for illustration only; it is not part of the image. The Web demo cannot change your actual lock screen.',close:'Close',undo:'Undo',deleted:'Task deleted',saved:'Saved',moved:'Task moved',resetConfirm:'Replace your tasks with sample tasks?',error:'Could not save. Check browser storage permissions.',needTitle:'Enter a task name',due:'Due',private:'Hidden',edit:'Edit',up:'Move up',down:'Move down',none:'None',wallpaperPrivacy:'Your lock screen may be visible to others.',downloadError:'Image could not be created.',taskOverview:'Task overview',storageOkay:'Storage: tasks are saved in this browser.',storageBad:'Storage: persistent saving is blocked in this viewer. Extract the ZIP and open index.html in Chrome.',storageTemporary:'Changes are temporary. Browser storage is unavailable; reloading will lose these changes.',storageReadError:'Saved data could not be read. Overwriting is stopped to protect the original data.',storageConflict:'Another tab changed the saved data. Changes here are unsaved. Reload to review the saved data.',storageFull:'Browser storage is full. These changes are unsaved and will be lost on reload.',needDate:'Enter a valid due date'}
 };
+const SKINS=[
+ {id:'fantasy',ja:'ファンタジーアニメ',en:'Fantasy anime',subtitle:'ENCHANTED JOURNAL',symbol:'✧'},
+ {id:'comic',ja:'レトロコミック',en:'Retro comic',subtitle:'SUNDAY COMIC',symbol:'✷'},
+ {id:'craft',ja:'ペーパークラフト',en:'Papercraft',subtitle:'PAPER STUDIO',symbol:'◈'},
+ {id:'pastel',ja:'パステル画',en:'Pastel drawing',subtitle:'PASTEL ATELIER',symbol:'✿'},
+ {id:'poster',ja:'レトロポスター',en:'Retro poster',subtitle:'RETRO PRINT',symbol:'◒'},
+ {id:'pixel',ja:'ドット絵',en:'Pixel art',subtitle:'PIXEL QUEST',symbol:'▦'},
+ {id:'future',ja:'近未来AI',en:'Futuristic AI',subtitle:'FUTURE DESK',symbol:'✳'}
+];
+const FONT_CHOICES=[
+ {id:'sans',family:'"Noto Sans JP", sans-serif',ja:'すっきり',en:'Clean sans'},
+ {id:'serif',family:'"Noto Serif JP", serif',ja:'明朝',en:'Classic serif'},
+ {id:'rounded',family:'"Zen Maru Gothic", sans-serif',ja:'まる文字',en:'Rounded'},
+ {id:'handwriting',family:'"Yomogi", cursive',ja:'手書き',en:'Handwritten'},
+ {id:'pixel',family:'"DotGothic16", monospace',ja:'ドット',en:'Pixel'}
+];
+const designText={
+ ja:{design:'見た目と文字',designTitle:'好きな世界で、今日を。',designIntro:'タスクはそのまま。気分に合う見た目と文字を選んでください。',designEyebrow:'TASKQUAD / DESIGN LIBRARY',skinHeading:'7つの見た目',skinSub:'タップで切り替え',typeHeading:'5つの文字',typeSub:'見た目と別に選べます',fontSample:'今日を、軽く。',designSaved:'選んだ見た目と文字は、この端末に自動保存されます。',shareApp:'アプリを共有',shareTitle:'TaskQuadを届ける',shareIntro:'公開済みのアプリURLを設定すると、QRコードを作成できます。',publicUrl:'アプリの公開URL',setUrl:'URLを設定',qrEmpty:'公開URLを設定すると、ここにQRコードが表示されます。',qrSave:'QR画像を保存',copyUrl:'URLをコピー',shareUrl:'リンクを共有',sharePrivacyNote:'共有するのはアプリのURLだけです。あなたのタスクは含まれません。',invalidPublicUrl:'公開済みのHTTPS URLを入力してください。端末内のURLや仮のURLは使えません。',urlSaved:'公開URLを設定しました',urlRemoved:'公開URLを解除しました',urlCopied:'リンクをコピーしました',copyFailed:'コピーできませんでした。表示されたURLを長押ししてコピーしてください。',shareFailed:'共有できませんでした。URLをコピーしてお送りください。',qrFailed:'QRコードを作成できませんでした。URLを短くしてお試しください。',shareDescription:'TaskQuadで、今日やることをひと目に。'},
+ en:{design:'Look & type',designTitle:'A little world for your day.',designIntro:'Same tasks. A different feeling. Choose a look and typeface that feels like you.',designEyebrow:'TASKQUAD / DESIGN LIBRARY',skinHeading:'Seven visual worlds',skinSub:'Tap to try',typeHeading:'Five typefaces',typeSub:'Independent of the look',fontSample:'A lighter day.',designSaved:'Your look and typeface are saved automatically on this device.',shareApp:'Share the app',shareTitle:'Pass TaskQuad along',shareIntro:'Set the published app URL to create a QR code for others.',publicUrl:'Published app URL',setUrl:'Set URL',qrEmpty:'Your QR code will appear here after you set the published app URL.',qrSave:'Save QR image',copyUrl:'Copy URL',shareUrl:'Share link',sharePrivacyNote:'Only the app URL is shared. Your tasks are never included.',invalidPublicUrl:'Enter a published HTTPS URL. Local and placeholder addresses cannot be shared.',urlSaved:'App URL saved',urlRemoved:'App URL removed',urlCopied:'Link copied',copyFailed:'Could not copy. Press and hold the displayed URL to copy it.',shareFailed:'Could not share. Please copy the URL instead.',qrFailed:'Could not create a QR code. Try a shorter URL.',shareDescription:'See what matters today with TaskQuad.'}
+};
+Object.assign(text.ja,designText.ja,{aboutHint:'データはこの端末内に保存されます。公開URLを設定してアプリを共有できます。'});Object.assign(text.en,designText.en,{aboutHint:'Your data stays on this device. Set a published URL to share the app.'});
+function currentFontFamily(){return (FONT_CHOICES.find(f=>f.id===state.fontChoice)||FONT_CHOICES[0]).family}
+function isPublicUrl(value){
+ try{
+  const u=new URL(value),h=u.hostname.toLowerCase();
+  if(u.protocol!=='https:'||u.username||u.password||!h.includes('.')||value.length>512)return false;
+  if(h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||h.endsWith('.test')||h.endsWith('.invalid')||h.endsWith('.example')||['example.com','example.org','example.net'].includes(h))return false;
+  if(/^(127\.|10\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h.includes(':'))return false;
+  return true;
+ }catch(e){return false}
+}
+function buildDesignChoices(){
+ $('skinChoices').innerHTML=SKINS.map(s=>`<button type="button" class="skin-card" data-skin-choice="${s.id}" aria-pressed="false"><span class="pick-check" aria-hidden="true">✓</span><div class="skin-thumb" aria-hidden="true"><div class="thumb-brand"><span class="thumb-emblem">${s.symbol}</span> TaskQuad</div><div class="thumb-grid"><i></i><i></i><i></i><i></i></div></div><div class="skin-caption"><strong></strong><small>${s.subtitle}</small></div></button>`).join('');
+ $('typefaceChoices').innerHTML=FONT_CHOICES.map(f=>`<button type="button" class="type-choice" data-font-choice="${f.id}" aria-pressed="false"><small></small><strong></strong></button>`).join('');
+}
+function applyDesign(){
+ document.body.dataset.skin=state.skin;document.body.dataset.font=state.fontChoice;
+ document.querySelectorAll('[data-skin-choice]').forEach(button=>{
+  const entry=SKINS.find(s=>s.id===button.dataset.skinChoice);
+  button.setAttribute('aria-pressed',String(entry.id===state.skin));button.querySelector('strong').textContent=entry[state.lang];
+  button.setAttribute('aria-label',entry[state.lang]);
+ });
+ document.querySelectorAll('[data-font-choice]').forEach(button=>{
+  const entry=FONT_CHOICES.find(f=>f.id===button.dataset.fontChoice);
+  button.setAttribute('aria-pressed',String(entry.id===state.fontChoice));button.querySelector('small').textContent=entry[state.lang];button.querySelector('strong').textContent=t('fontSample');
+  button.setAttribute('aria-label',entry[state.lang]);
+ });
+ const skin=SKINS.find(s=>s.id===state.skin),font=FONT_CHOICES.find(f=>f.id===state.fontChoice);
+ $('currentDesignLabel').textContent=skin[state.lang]+' · '+font[state.lang];
+ $('appearanceBtn').title=t('design');$('appearanceBtn').setAttribute('aria-label',t('design'));
+ $('shareAppBtn').title=t('shareApp');$('shareAppBtn').setAttribute('aria-label',t('shareApp'));
+ if(!$('shareOverlay').classList.contains('hidden'))renderShare();
+}
+function openDesign(){openModal('appearanceOverlay')}
+function openShare(){
+ $('publicAppUrl').value=state.publicUrl;$('shareUrlError').classList.add('hidden');openModal('shareOverlay');renderShare();
+}
+function renderShare(){
+ const valid=isPublicUrl(state.publicUrl),canvas=$('appQrCanvas');
+ $('qrPlaceholder').classList.toggle('hidden',valid);canvas.classList.toggle('hidden',!valid);
+ $('sharedAppUrl').textContent=valid?state.publicUrl:'';
+ ['saveAppQr','copyAppUrl','shareAppUrl'].forEach(id=>$(id).disabled=!valid);
+ if(!valid){delete canvas.dataset.url;return}
+ if(canvas.dataset.url===state.publicUrl)return;
+ try{
+  const qr=qrcode(0,'M');qr.addData(state.publicUrl);qr.make();
+  const count=qr.getModuleCount(),quiet=4,cell=8;canvas.width=canvas.height=(count+quiet*2)*cell;
+  const c=canvas.getContext('2d');c.fillStyle='#ffffff';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#25313a';
+  for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(qr.isDark(row,col))c.fillRect((col+quiet)*cell,(row+quiet)*cell,cell,cell);
+  canvas.dataset.url=state.publicUrl;
+ }catch(error){canvas.classList.add('hidden');$('qrPlaceholder').classList.remove('hidden');$('qrPlaceholderText').textContent=t('qrFailed');['saveAppQr','copyAppUrl','shareAppUrl'].forEach(id=>$(id).disabled=true)}
+}
+async function copyAppLink(){
+ if(!isPublicUrl(state.publicUrl))return;
+ try{
+  if(window.TaskQuadNative?.copyUrl)window.TaskQuadNative.copyUrl(state.publicUrl,state.lang);
+  else await navigator.clipboard.writeText(state.publicUrl);
+  showToast(t('urlCopied'));
+ }catch(error){showToast(t('copyFailed'))}
+}
+async function shareAppLink(){
+ if(!isPublicUrl(state.publicUrl))return;
+ try{
+  if(window.TaskQuadNative?.shareAppUrl){window.TaskQuadNative.shareAppUrl(state.publicUrl,state.lang);return}
+  if(navigator.share){await navigator.share({title:'TaskQuad',text:t('shareDescription'),url:state.publicUrl});return}
+  await copyAppLink();
+ }catch(error){if(error.name!=='AbortError')showToast(t('shareFailed'))}
+}
+function saveCanvasPng(canvas,name){
+ if(window.TaskQuadNative?.savePng){window.TaskQuadNative.savePng(canvas.toDataURL('image/png'),name,state.lang);return}
+ const link=document.createElement('a');link.download=name;link.href=canvas.toDataURL('image/png');document.body.append(link);link.click();link.remove();
+}
+buildDesignChoices();
+$('appearanceBtn').addEventListener('click',openDesign);$('settingsDesign').addEventListener('click',openDesign);
+$('shareAppBtn').addEventListener('click',openShare);$('settingsShare').addEventListener('click',openShare);
+$('closeAppearance').addEventListener('click',closeModals);$('closeShare').addEventListener('click',closeModals);
+$('skinChoices').addEventListener('click',event=>{const button=event.target.closest('[data-skin-choice]');if(button){state.skin=button.dataset.skinChoice;save();render()}});
+$('typefaceChoices').addEventListener('click',event=>{const button=event.target.closest('[data-font-choice]');if(button){state.fontChoice=button.dataset.fontChoice;save();render()}});
+$('publicUrlForm').addEventListener('submit',event=>{
+ event.preventDefault();const raw=$('publicAppUrl').value.trim();
+ if(raw&&!isPublicUrl(raw)){$('shareUrlError').textContent=t('invalidPublicUrl');$('shareUrlError').classList.remove('hidden');$('publicAppUrl').focus();return}
+ state.publicUrl=raw?new URL(raw).href:'';$('publicAppUrl').value=state.publicUrl;$('shareUrlError').classList.add('hidden');
+ const persisted=save();render();if(persisted)showToast(t(raw?'urlSaved':'urlRemoved'));
+});
+$('saveAppQr').addEventListener('click',()=>{if(isPublicUrl(state.publicUrl)&&$('appQrCanvas').dataset.url===state.publicUrl)try{saveCanvasPng($('appQrCanvas'),'TaskQuad-QR.png')}catch(error){showToast(t('downloadError'))}});
+$('copyAppUrl').addEventListener('click',copyAppLink);$('shareAppUrl').addEventListener('click',shareAppLink);
+
 const samples={
  ja:[['支払いを確認する',0],['今日の連絡を返す',0],['アプリの企画を進める',1],['資格の勉強を30分する',1],['メールを返信する',2],['机を片づける',3]],
  en:[['Pay the electricity bill',0],['Reply to an important message',0],['Plan next project',1],['Study for 30 minutes',1],['Reply to emails',2],['Tidy the desk',3]]
 };
 const initialLang=(navigator.language||'en').startsWith('ja')?'ja':'en';
-const defaults={lang:initialLang,theme:'light',fontSize:'medium',wallpaperEnabled:false,bg:'cream',tasks:[],completedHistory:[]};
+const defaults={skin:'pastel',fontChoice:'sans',publicUrl:'',lang:initialLang,theme:'light',fontSize:'medium',wallpaperEnabled:false,bg:'cream',tasks:[],completedHistory:[]};
 let state;let editId=null,undoAction=null,toastTimeout=null,activeView='recurring',storageAvailable=true;
 let loadFailed=false,lastStored=null,storageMessage='storageTemporary',composing=false,modalReturnFocus=null;
 let seq=0;
@@ -150,7 +264,7 @@ function isDateKey(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.
 function load(){
  try{
   const raw=localStorage.getItem(STORAGE);lastStored=raw;
-  if(raw===null)return {...defaults,tasks:seed(initialLang),completedHistory:[]};
+  if(raw===null)return {...defaults,tasks:[],completedHistory:[]};
   const obj=JSON.parse(raw);
   if(!obj||!Array.isArray(obj.tasks)||(obj.completedHistory!==undefined&&!Array.isArray(obj.completedHistory)))throw new Error('Invalid data');
   const ids=new Set();
@@ -175,6 +289,7 @@ function load(){
  }catch(e){loadFailed=true;storageAvailable=false;storageMessage='storageReadError';return {...defaults,tasks:[],completedHistory:[]}}
 }
 state=load();delete state.maxItems;
+state.skin=SKINS.some(s=>s.id===state.skin)?state.skin:'pastel';state.fontChoice=FONT_CHOICES.some(f=>f.id===state.fontChoice)?state.fontChoice:'sans';state.publicUrl=isPublicUrl(state.publicUrl)?new URL(state.publicUrl).href:'';
 if(!Array.isArray(state.completedHistory))state.completedHistory=[];
 // Convert older saved completions into history without changing saved task status.
 for(const task of state.tasks){if(task.done&&!state.completedHistory.some(h=>h.taskId===task.id&&h.at===(task.completedAt||null))){
@@ -202,7 +317,7 @@ function refreshRecurring(today=localDateKey()){let changed=false;for(const item
 function byNearestDue(a,b){return (a.due||'9999-12-31').localeCompare(b.due||'9999-12-31')||(Number(a.created)||0)-(Number(b.created)||0)||(Number(a.order)||0)-(Number(b.order)||0)}
 function sorted(q){return state.tasks.filter(x=>x.quad===q).sort((a,b)=>Number(a.done)-Number(b.done)||byNearestDue(a,b))}
 function nextOrder(q,excludeId=null){return Math.max(-1,...state.tasks.filter(x=>x.quad===q&&x.id!==excludeId).map(x=>Number(x.order)||0))+1}
-function render(){document.documentElement.lang=state.lang;document.title='TaskQuad | 4-Quadrant To-Do';document.body.classList.toggle('dark',state.theme==='dark');document.documentElement.style.setProperty('--font-scale',{small:.92,medium:1,large:1.13}[state.fontSize]||1);
+function render(){applyDesign();document.documentElement.lang=state.lang;document.title='TaskQuad | 4-Quadrant To-Do';document.body.classList.toggle('dark',state.theme==='dark');document.documentElement.style.setProperty('--font-scale',{small:.92,medium:1,large:1.13}[state.fontSize]||1);
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(typeof t(k)==='string')el.textContent=t(k)});
  document.querySelectorAll('[data-title]').forEach(el=>{el.title=t(el.dataset.title);el.setAttribute('aria-label',el.title)});
  document.querySelectorAll('.close').forEach(el=>el.setAttribute('aria-label',t('close')));$('backToSettings').setAttribute('aria-label',t('settings'));
@@ -315,14 +430,14 @@ function palette(){return {cream:{bg:'#faf8f2',card:['#f9e0dc','#e3f0e3','#fff0d
 function updateWallpaperColorPreview(){const p=palette(),mini=$('miniWallpaper');mini.style.backgroundColor=p.bg;mini.style.color=p.ink;mini.querySelectorAll('.mini-tile').forEach((tile,i)=>{tile.style.backgroundColor=p.card[i];tile.textContent=(i+1)+'. '+t('qnames')[i]});$('wallpaperCurrent').textContent=t('colorNames')[state.bg]||t('colorNames').cream;}
 function roundedRect(ctx,x,y,w,h,r){const rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}
 function fitLine(ctx,str,max){if(ctx.measureText(str).width<=max)return str;while(str.length>0&&ctx.measureText(str+'…').width>max)str=str.slice(0,-1);return str+'…'}
-function wallpaperCanvas(){const cv=document.createElement('canvas');cv.width=1080;cv.height=2400;const c=cv.getContext('2d');const p=palette();c.fillStyle=p.bg;c.fillRect(0,0,1080,2400);c.fillStyle=p.secondary;c.textAlign='center';c.font='600 30px system-ui,"Noto Sans JP",sans-serif';c.fillText('TaskQuad',540,700);c.textAlign='left';
+function wallpaperCanvas(){const cv=document.createElement('canvas');cv.width=1080;cv.height=2400;const c=cv.getContext('2d');const p=palette();c.fillStyle=p.bg;c.fillRect(0,0,1080,2400);c.fillStyle=p.secondary;c.textAlign='center';c.font='600 30px '+currentFontFamily();c.fillText('TaskQuad',540,700);c.textAlign='left';
  // Keep the top 31% empty for Android's system clock and notifications.
  const gap=20,pad=40,top=766,cellW=(1080-pad*2-gap)/2,cellH=760;
- for(let q=0;q<4;q++){const x=pad+(q%2)*(cellW+gap),y=top+Math.floor(q/2)*(cellH+gap);c.fillStyle=p.card[q];roundedRect(c,x,y,cellW,cellH,34);c.fill();c.fillStyle=p.ink;c.font='bold 43px system-ui,"Noto Sans JP",sans-serif';c.fillText((q+1)+'. '+t('qnames')[q],x+24,y+72,cellW-48);c.fillStyle=p.secondary;c.font='500 23px system-ui,"Noto Sans JP",sans-serif';c.fillText(fitLine(c,t('qsubs')[q],cellW-48),x+25,y+115);
- const eligible=sorted(q).filter(v=>!v.done&&!v.private);let py=y+173;const f={small:33,medium:38,large:42}[state.fontSize]||38;const rowHeight={small:82,medium:91,large:101}[state.fontSize]||91;const maxVisible=Math.max(1,Math.floor((cellH-173-75)/rowHeight));const items=eligible.slice(0,maxVisible);items.forEach(v=>{c.fillStyle=p.ink;c.strokeStyle=p.ink;c.lineWidth=2.5;c.strokeRect(x+26,py-22,23,23);c.font=`600 ${f}px system-ui,"Noto Sans JP",sans-serif`;c.fillText(fitLine(c,v.title,cellW-104),x+65,py,cellW-96);if(v.due){c.fillStyle=p.secondary;c.font='500 21px system-ui,sans-serif';c.fillText(formatDate(v.due),x+65,py+29);py+=rowHeight}else{py+=rowHeight}c.fillStyle=p.ink});if(!items.length){c.fillStyle=p.secondary;c.font='26px system-ui,"Noto Sans JP",sans-serif';c.fillText('—',x+26,y+190)}const remain=eligible.length-items.length;if(remain>0){c.fillStyle=p.secondary;c.font='500 24px system-ui,sans-serif';c.fillText('+'+remain,x+26,y+cellH-30)}}return cv}
+ for(let q=0;q<4;q++){const x=pad+(q%2)*(cellW+gap),y=top+Math.floor(q/2)*(cellH+gap);c.fillStyle=p.card[q];roundedRect(c,x,y,cellW,cellH,34);c.fill();c.fillStyle=p.ink;c.font='bold 43px '+currentFontFamily();c.fillText((q+1)+'. '+t('qnames')[q],x+24,y+72,cellW-48);c.fillStyle=p.secondary;c.font='500 23px '+currentFontFamily();c.fillText(fitLine(c,t('qsubs')[q],cellW-48),x+25,y+115);
+ const eligible=sorted(q).filter(v=>!v.done&&!v.private);let py=y+173;const f={small:33,medium:38,large:42}[state.fontSize]||38;const rowHeight={small:82,medium:91,large:101}[state.fontSize]||91;const maxVisible=Math.max(1,Math.floor((cellH-173-75)/rowHeight));const items=eligible.slice(0,maxVisible);items.forEach(v=>{c.fillStyle=p.ink;c.strokeStyle=p.ink;c.lineWidth=2.5;c.strokeRect(x+26,py-22,23,23);c.font=`600 ${f}px ${currentFontFamily()}`;c.fillText(fitLine(c,v.title,cellW-104),x+65,py,cellW-96);if(v.due){c.fillStyle=p.secondary;c.font='500 21px system-ui,sans-serif';c.fillText(formatDate(v.due),x+65,py+29);py+=rowHeight}else{py+=rowHeight}c.fillStyle=p.ink});if(!items.length){c.fillStyle=p.secondary;c.font='26px '+currentFontFamily();c.fillText('—',x+26,y+190)}const remain=eligible.length-items.length;if(remain>0){c.fillStyle=p.secondary;c.font='500 24px system-ui,sans-serif';c.fillText('+'+remain,x+26,y+cellH-30)}}return cv}
 function renderPreview(){const cv=wallpaperCanvas();$('wallpaperImage').style.backgroundImage=`url("${cv.toDataURL('image/png')}")`;const n=new Date();$('lockTime').textContent=n.toLocaleTimeString(state.lang==='ja'?'ja-JP':'en-US',{hour:'2-digit',minute:'2-digit',hour12:false});$('lockDate').textContent=n.toLocaleDateString(state.lang==='ja'?'ja-JP':'en-US',{weekday:'long',month:'long',day:'numeric'});$('lockTime').style.color=state.bg==='slate'?'#f6f6fb':'#263044';$('lockDate').style.color=state.bg==='slate'?'#f6f6fb':'#263044'}
 function openPreview(){openModal('previewOverlay');renderPreview()}
-function downloadWallpaper(){try{const cv=wallpaperCanvas();const a=document.createElement('a');a.download='TaskQuad-Lock-Screen.png';a.href=cv.toDataURL('image/png');document.body.append(a);a.click();a.remove()}catch(e){showToast(t('downloadError'))}}
+async function downloadWallpaper(){try{await document.fonts.ready;saveCanvasPng(wallpaperCanvas(),'TaskQuad-Lock-Screen.png')}catch(e){showToast(t('downloadError'))}}
 function updateViewportHeight(){document.documentElement.style.setProperty('--visible-viewport-height',(window.visualViewport?.height||window.innerHeight)+'px');document.documentElement.style.setProperty('--viewport-offset-top',(window.visualViewport?.offsetTop||0)+'px')}updateViewportHeight();window.visualViewport?.addEventListener('resize',updateViewportHeight);window.visualViewport?.addEventListener('scroll',updateViewportHeight);window.addEventListener('resize',updateViewportHeight);
 refreshRecurring();const bootSaved=save();render();if(!bootSaved)showToast(t(storageMessage));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRecurring()});window.addEventListener('focus',()=>refreshRecurring());setInterval(()=>refreshRecurring(),60*1000);
